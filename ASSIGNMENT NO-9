@@ -1,0 +1,86 @@
+
+#include <iostream>
+using namespace std;
+
+// Base class
+class Vehicle
+{
+public:
+    string brand;
+    int speed;
+
+    void getVehicle()
+    {
+        cout << "Enter Vehicle Brand: ";
+        cin >> brand;
+
+        cout << "Enter Speed: ";
+        cin >> speed;
+    }
+
+    void displayVehicle()
+    {
+        cout << "Brand: " << brand << endl;
+        cout << "Speed: " << speed << endl;
+    }
+};
+
+// Derived class
+class Car : public Vehicle
+{
+public:
+    int seats;
+
+    void getCar()
+    {
+        cout << "Enter Number of Seats: ";
+        cin >> seats;
+    }
+
+    void displayCar()
+    {
+        cout << "Number of Seats: " << seats << endl;
+    }
+};
+
+// Derived class
+class Bike : public Vehicle
+{
+public:
+    int mileage;
+
+    void getBike()
+    {
+        cout << "Enter Mileage: ";
+        cin >> mileage;
+    }
+
+    void displayBike()
+    {
+        cout << "Mileage: " << mileage << endl;
+    }
+};
+
+int main()
+{
+    Car c;
+    Bike b;
+
+    cout << "--- Enter Car Details ---" << endl;
+    c.getVehicle();
+    c.getCar();
+
+    cout << "\n--- Car Details ---" << endl;
+    c.displayVehicle();
+    c.displayCar();
+
+    cout << "\n--- Enter Bike Details ---" << endl;
+    b.getVehicle();
+    b.getBike();
+
+    cout << "\n--- Bike Details ---" << endl;
+    b.displayVehicle();
+    b.displayBike();
+
+    return 0;
+}
