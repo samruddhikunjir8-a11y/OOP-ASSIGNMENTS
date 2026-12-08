@@ -1,0 +1,56 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    int choice;
+    string data;
+
+    cout << "1. Create File";
+    cout << "\n2. Update File";
+    cout << "\n3. Read File";
+    cout << "\nEnter your choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        ofstream file("document.txt", ios::out);
+
+        cout << "Enter document content: ";
+        cin.ignore();
+        getline(cin, data);
+
+        file << data;
+        file.close();
+
+        cout << "File created successfully!";
+    }
+    else if (choice == 2) {
+        ofstream file("document.txt", ios::app);
+
+        cout << "Enter new content: ";
+        cin.ignore();
+        getline(cin, data);
+
+        file << "\n" << data;
+        file.close();
+
+        cout << "File updated successfully!";
+    }
+    else if (choice == 3) {
+        ifstream file("document.txt");
+
+        cout << "\nDocument Content:\n";
+
+        while (getline(file, data)) {
+            cout << data << endl;
+        }
+
+        file.close();
+    }
+    else {
+        cout << "Invalid choice!";
+    }
+
+    return 0;
+}
