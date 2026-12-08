@@ -1,0 +1,62 @@
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Employee {
+    int id;
+    string name;
+    float salary;
+
+public:
+    void getData() {
+        cout << "Enter Employee ID: ";
+        cin >> id;
+
+        cout << "Enter Employee Name: ";
+        cin >> name;
+
+        cout << "Enter Salary: ";
+        cin >> salary;
+    }
+
+    void display() {
+        cout << "\nEmployee ID: " << id;
+        cout << "\nEmployee Name: " << name;
+        cout << "\nSalary: " << salary << endl;
+    }
+};
+
+int main() {
+    Employee e;
+    int choice;
+
+    cout << "1. Add Employee Record";
+    cout << "\n2. Display Employee Records";
+    cout << "\nEnter your choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        ofstream file("employee.txt", ios::app);
+
+        e.getData();
+        file.write((char*)&e, sizeof(e));
+
+        file.close();
+        cout << "\nEmployee record saved successfully!";
+    }
+    else if (choice == 2) {
+        ifstream file("employee.txt");
+
+        while (file.read((char*)&e, sizeof(e))) {
+            e.display();
+        }
+
+        file.close();
+    }
+    else {
+        cout << "Invalid choice!";
+    }
+
+    return 0;
+}
